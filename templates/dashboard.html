@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ greeting }}</h2>
+<p>Hôm nay: {{ date_str }}</p>
+
+<div class="card mb-4">
+    <div class="card-header">Thông Tin Công Ty</div>
+    <div class="card-body">
+        <p><strong>Tên công ty:</strong> CÔNG TY TNHH QUẢN LÝ KHO ABC</p>
+        <p><strong>Địa chỉ:</strong> Số 123, Đường XYZ, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>MST:</strong> 0312345678</p>
+        <p><strong>SĐT liên hệ:</strong> 0909 123 456</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Khách hàng đang lưu trong kho</div>
+    <div class="card-body">
+        {% for cust in customers %}
+        <p><a href="{{ url_for('stock', customer=cust) }}">{{ cust }}</a></p>
+        {% endfor %}
+        {% if not customers %}
+        <p class="text-muted">Chưa có khách hàng nào trong kho.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-start">
+    <a href="{{ url_for('stock') }}" class="btn btn-primary me-md-2">📊 Xem Tồn Kho</a>
+    <a href="{{ url_for('input_form') }}" class="btn btn-success me-md-2">📥 Nhập Hàng</a>
+    <a href="{{ url_for('output_form') }}" class="btn btn-warning me-md-2">📤 Xuất Hàng</a>
+    {% if role == 'manager' %}
+    <a href="{{ url_for('transfer_form') }}" class="btn btn-info me-md-2">🔄 Chuyển Kho Nội Bộ</a>
+    <a href="{{ url_for('manage_warehouses') }}" class="btn btn-secondary me-md-2">🏭 Quản lý Kho Nhánh</a>
+    {% endif %}
+    <a href="{{ url_for('old_data') }}" class="btn btn-outline-danger">🗑️ Dữ Liệu Cũ (>2 năm)</a>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('export') }}" class="btn btn-outline-primary">📥 Xuất Excel</a>
+</div>
+{% endblock %}

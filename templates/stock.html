@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Tồn Kho Chi Tiết</h2>
+
+<!-- Bộ lọc -->
+<div class="card mb-4">
+    <div class="card-header">Bộ lọc</div>
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Khách hàng</label>
+                <select name="customer" class="form-select">
+                    <option value="(Tất cả)">Tất cả</option>
+                    {% for c in customers %}
+                    <option value="{{ c }}" {% if filters.customer == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Loại hàng</label>
+                <select name="product" class="form-select">
+                    <option value="(Tất cả)">Tất cả</option>
+                    {% for p in products %}
+                    <option value="{{ p }}" {% if filters.product == p %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Quy trình</label>
+                <select name="process" class="form-select">
+                    <option value="(Tất cả)">Tất cả</option>
+                    {% for p in processes %}
+                    <option value="{{ p }}" {% if filters.process == p %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Size</label>
+                <select name="size" class="form-select">
+                    <option value="(Tất cả)">Tất cả</option>
+                    {% for s in sizes %}
+                    <option value="{{ s }}" {% if filters.size == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Kho</label>
+                <select name="warehouse" class="form-select">
+                    <option value="(Tất cả)">Tất cả</option>
+                    <option value="Kho KTT" {% if filters.warehouse == 'Kho KTT' %}selected{% endif %}>Kho KTT</option>
+                    <option value="Kho YK" {% if filters.warehouse == 'Kho YK' %}selected{% endif %}>Kho YK</option>
+                    {% for w in warehouses %}
+                        {% if w.name not in ['Kho KTT', 'Kho YK'] %}
+                        <option value="{{ w.name }}" {% if filters.warehouse == w.name %}selected{% endif %}>{{ w.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-primary">🔍 Lọc</button>
+                <a href="{{ url_for('stock') }}" class="btn btn-secondary">↺ Đặt lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bảng dữ liệu -->
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Khách</th>
+                <th>Loại</th>
+                <th>Quy trình</th>
+                <th>Size</th>
+                <th>Kho</th>
+                <th>Thùng Chính</th>
+                <th>Thùng New</th>
+                <th>Thùng Black</th>
+                <th>Tạm Màng Co</th>
+                <th>Thùng Tạm</th>
+                <th>Block lẻ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>{{ row[0] or '' }}</td>
+                <td>{{ row[1] or '' }}</td>
+                <td>{{ row[2] or '' }}</td>
+                <td>{{ row[3] or '' }}</td>
+                <td>{{ row[4] or '' }}</td>
+                <td>{{ row[5] or 0 }}</td>
+                <td>{{ row[6] or 0 }}</td>
+                <td>{{ row[7] or 0 }}</td>
+                <td>{{ row[8] or 0 }}</td>
+                <td>{{ row[9] or 0 }}</td>
+                <td>{{ row[10] or 0 }}</td>
+            </tr>
+            {% endfor %}
+            {% if results %}
+            <tr class="table-info">
+                <td colspan="5"><strong>TỔNG CỘNG</strong></td>
+                <td><strong>{{ results | sum(attribute='5') }}</strong></td>
+                <td><strong>{{ results | sum(attribute='6') }}</strong></td>
+                <td><strong>{{ results | sum(attribute='7') }}</strong></td>
+                <td><strong>{{ results | sum(attribute='8') }}</strong></td>
+                <td><strong>{{ results | sum(attribute='9') }}</strong></td>
+                <td><strong>{{ results | sum(attribute='10') }}</strong></td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">← Quay lại Dashboard</a>
+{% endblock %}

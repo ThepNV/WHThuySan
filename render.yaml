@@ -1,0 +1,22 @@
+# render.yaml
+services:
+  - type: web
+    name: qlkho-web
+    env: python
+    region: oregon
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: qlkho-db
+          property: connectionString
+    healthCheckPath: /
+
+databases:
+  - name: qlkho-db
+    databaseName: qlkho_db
+    user: qlkho_user
+    region: oregon

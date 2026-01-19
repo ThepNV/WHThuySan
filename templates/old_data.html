@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🗑️ Dữ liệu cũ hơn 2 năm</h2>
+<p class="text-muted">Trước ngày: {{ limit_date.strftime('%d/%m/%Y') }}</p>
+
+{% if logs %}
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Khách</th>
+                <th>Loại</th>
+                <th>Quy trình</th>
+                <th>Size</th>
+                <th>Ngày</th>
+                <th>N/X</th>
+                <th>Thùng Chính</th>
+                <th>Thùng New</th>
+                <th>Thùng Black</th>
+                <th>Tạm Màng Co</th>
+                <th>Thùng Tạm</th>
+                <th>Block lẻ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.id }}</td>
+                <td>{{ log.customer }}</td>
+                <td>{{ log.product_type }}</td>
+                <td>{{ log.process or '' }}</td>
+                <td>{{ log.size or '' }}</td>
+                <td>{{ log.date.strftime('%d/%m/%Y') }}</td>
+                <td>{{ log.direction }}</td>
+                <td>{{ log.white_box_9 }}</td>
+                <td>{{ log.blue_box_9 }}</td>
+                <td>{{ log.black_box_9 }}</td>
+                <td>{{ log.shrink_wrap_box_9 }}</td>
+                <td>{{ log.temp_box }}</td>
+                <td>{{ log.loose_packs }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<button id="deleteBtn" class="btn btn-danger mt-3">❌ Xóa tất cả dữ liệu cũ</button>
+
+<script>
+document.getElementById('deleteBtn').onclick = function() {
+    if (confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu cũ hơn 2 năm? Hành động này KHÔNG THỂ KHÔI PHỤC!')) {
+        fetch('/delete_old_data', {method: 'POST'})
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('Đã xóa ' + data.deleted + ' bản ghi!');
+                location.reload();
+            }
+        });
+    }
+};
+</script>
+{% else %}
+<p class="alert alert-info">Không có dữ liệu cũ hơn 2 năm.</p>
+{% endif %}
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">← Quay lại Dashboard</a>
+{% endblock %}

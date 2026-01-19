@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🏭 Quản lý Kho Nhánh</h2>
+
+<!-- Thêm kho mới -->
+<div class="card mb-4">
+    <div class="card-header">Thêm kho mới</div>
+    <div class="card-body">
+        <form method="POST" class="row g-2">
+            <input type="hidden" name="action" value="add">
+            <div class="col-md-8">
+                <input type="text" name="name" class="form-control" placeholder="Nhập tên kho mới" required>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-success">➕ Thêm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Danh sách kho -->
+<div class="card">
+    <div class="card-header">Danh sách các kho</div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên kho</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in warehouses %}
+                    <tr>
+                        <td>{{ w.id }}</td>
+                        <td>{{ w.name }}</td>
+                        <td>
+                            {% if w.name not in ['Kho KTT', 'Kho YK'] %}
+                            <!-- Sửa -->
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ w.id }}">
+                                ✏️ Sửa
+                            </button>
+                            <!-- Xóa -->
+                            <form method="POST" style="display: inline;" onsubmit="return confirm('Xác nhận xóa?')">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="{{ w.id }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">❌ Xóa</button>
+                            </form>
+                            {% else %}
+                            <span class="text-muted">Kho mặc định</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <!-- Modal Sửa -->
+                    <div class="modal fade" id="editModal{{ w.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5>Sửa tên kho</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <form method="POST">
+                                    <div class="modal-body">
+                                        <input type="hidden" name="action" value="edit">
+                                        <input type="hidden" name="id" value="{{ w.id }}">
+                                        <input type="text" name="name" class="form-control" value="{{ w.name }}" required>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                        <button type="submit" class="btn btn-primary">Lưu</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">← Quay lại Dashboard</a>
+{% endblock %}

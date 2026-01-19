@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🔄 Chuyển Kho Nội Bộ</h2>
+
+<form method="POST" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Loại hàng *</label>
+        <input type="text" name="product_type" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Quy trình</label>
+        <input type="text" name="process" class="form-control">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Cách nuôi</label>
+        <input type="text" name="breeding_method" class="form-control">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Đóng gói</label>
+        <input type="text" name="packaging" class="form-control">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Size</label>
+        <input type="text" name="size" class="form-control">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Chuyển đến kho *</label>
+        <select name="to_warehouse" class="form-select" required>
+            {% for w in warehouses %}
+                {% if w.name != 'Kho KTT' %}
+                <option value="{{ w.name }}">{{ w.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-12">
+        <h5>Số lượng cần chuyển</h5>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Thùng Chính</label>
+        <input type="number" name="white_box_9" class="form-control" value="0" min="0">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Thùng New</label>
+        <input type="number" name="blue_box_9" class="form-control" value="0" min="0">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Thùng Black</label>
+        <input type="number" name="black_box_9" class="form-control" value="0" min="0">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Tạm Màng Co</label>
+        <input type="number" name="shrink_wrap_box_9" class="form-control" value="0" min="0">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Thùng Tạm</label>
+        <input type="number" name="temp_box" class="form-control" value="0" min="0">
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-info">🔄 Thực hiện chuyển kho</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>
+{% endblock %}
